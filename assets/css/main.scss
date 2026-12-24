@@ -8,7 +8,12 @@
 }
 
 // Global styles
+html {
+  touch-action: manipulation; // no double-tap zoom: double-tap switches theme
+}
+
 body {
+  background-color: #f2f2f2;
   overflow-x: hidden;
   font-family: var(--font-primary);
 }

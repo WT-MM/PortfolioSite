@@ -6,7 +6,7 @@
 // - Text blocks (nav and footer included) are rasterized via an
 //   inline-styled SVG foreignObject and painted in ink mode; the real
 //   text sits transparent on top so links/selection keep working.
-// - Same-origin PDF iframes (resume) are replaced with pdf.js-rendered
+// - Same-origin PDF iframes (project pages) are replaced with pdf.js-rendered
 //   pages, each painted in ink mode.
 // - Work is scheduled viewport-first and re-prioritized on scroll;
 //   frames are double-buffered (decode before swap) to avoid flicker.
@@ -26,16 +26,17 @@
   style.textContent =
     "#paint-toggle{cursor:pointer;user-select:none;position:relative;" +
     "display:inline-flex;align-items:center;transition:opacity .2s ease}" +
-    "#paint-toggle:not(.active){opacity:.55}" +
-    "#paint-toggle:hover{opacity:1}" +
-    "#paint-toggle.active{opacity:1}" +
-    "#paint-toggle.active .paint-toggle-blob{fill:currentColor}" +
-    "#paint-toggle::after{content:attr(data-label);position:absolute;" +
-    "top:100%;right:0;white-space:nowrap;background:#212529;color:#f8f9fa;" +
-    "font-size:12px;font-family:inherit;padding:3px 8px;border-radius:4px;" +
-    "opacity:0;pointer-events:none;transform:translateY(-4px);" +
-    "transition:opacity .2s ease,transform .2s ease}" +
-    "#paint-toggle:hover::after{opacity:1;transform:translateY(2px)}" +
+    "#paint-toggle .pencil-wood{opacity:.3}" +
+    "#paint-toggle .pencil-body{opacity:.55}" +
+    "#paint-toggle .pencil-shade{opacity:.8}" +
+    "#paint-toggle .pencil-eraser{opacity:.55}" +
+    "#paint-toggle:hover .pencil-lead,#paint-toggle:focus-visible .pencil-lead,#paint-toggle.active .pencil-lead{fill:currentColor;opacity:1}" +
+    "#paint-toggle:hover .pencil-wood,#paint-toggle:focus-visible .pencil-wood,#paint-toggle.active .pencil-wood{fill:#efc9a4;opacity:1}" +
+    "#paint-toggle:hover .pencil-body,#paint-toggle:focus-visible .pencil-body,#paint-toggle.active .pencil-body{fill:#f0845a;opacity:1}" +
+    "#paint-toggle:hover .pencil-shade,#paint-toggle:focus-visible .pencil-shade,#paint-toggle.active .pencil-shade{fill:#d9481c;opacity:1}" +
+    "#paint-toggle:hover .pencil-eraser,#paint-toggle:focus-visible .pencil-eraser,#paint-toggle.active .pencil-eraser{fill:#8f9ad0;opacity:1}" +
+    "#paint-toggle::before{content:attr(data-label);white-space:nowrap;margin-right:.5rem}" +
+    "@media (min-width:576px){#paint-toggle::before{position:absolute;right:100%;margin:0;opacity:0;pointer-events:none;transition:opacity .2s ease}#paint-toggle:hover::before,#paint-toggle:focus-visible::before{opacity:1}}" +
     ".paint-block,.paint-block *{color:transparent!important;" +
     "-webkit-text-fill-color:transparent!important;text-shadow:none!important}" +
     // the painted raster depicts descendant backgrounds already (e.g. an
@@ -731,6 +732,12 @@
         setMode(!on);
       });
     }
+    // painted rasters bake in the page colors, so repaint after a theme switch
+    addEventListener("themechange", function () {
+      if (!on) return;
+      stop();
+      setTimeout(function () { if (on) start(); }, 350); // let color transitions settle
+    });
     var forced = new URLSearchParams(location.search).get("paint") === "1";
     if (forced || localStorage.getItem(KEY) === "1") {
       // wait for stylesheets/images (async CSS!) plus a layout frame, or

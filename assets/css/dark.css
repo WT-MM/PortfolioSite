@@ -1,0 +1,67 @@
+/* Dark mode. Toggled by assets/js/theme.js, which sets data-theme on <html>.
+   Neutral charcoal, one soft accent; depth comes from fills, not borders. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a1a;
+  --surface: #222;
+  --raised: #2c2c2c;
+  --line: #303030;
+  --fg: #d4d4d4;
+  --strong: #ededed;
+  --muted: #979797;
+  --link: #aab4e8;
+}
+
+[data-theme="dark"] body { background-color: var(--bg); color: var(--fg); }
+[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) { color: var(--strong); }
+[data-theme="dark"] a { color: var(--link); }
+[data-theme="dark"] hr { border-top-color: var(--line); }
+
+/* nav + footer: part of the page rather than separate bars */
+[data-theme="dark"] .navbar { background-color: var(--bg) !important; }
+[data-theme="dark"] .navbar .navbar-brand { color: var(--strong); }
+[data-theme="dark"] .navbar .navbar-nav .nav-link { color: var(--muted); }
+[data-theme="dark"] .navbar .navbar-nav .nav-link:hover { color: var(--strong); }
+[data-theme="dark"] .navbar .navbar-toggler { border-color: var(--line); }
+[data-theme="dark"] .navbar .navbar-toggler-icon { filter: invert(1); }
+[data-theme="dark"] .footer { background-color: var(--bg); border-top: 1px solid var(--line); color: var(--muted); }
+[data-theme="dark"] .footer #mail_col { color: var(--muted); }
+[data-theme="dark"] .footer #mail { color: var(--link); }
+[data-theme="dark"] .alert-info { background-color: var(--surface); border-color: transparent; color: var(--muted); }
+[data-theme="dark"] .alert-info .close { color: inherit; text-shadow: none; }
+
+/* home */
+[data-theme="dark"] .text h1 { color: var(--strong); }
+[data-theme="dark"] .text p,
+[data-theme="dark"] .space-indicator { color: var(--fg); }
+
+/* surfaces */
+[data-theme="dark"] :is(#content, .sidebar, .table-of-contents, .post-item, .post-header) {
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .post-item:hover { background: #262626 !important; }
+[data-theme="dark"] .card { background-color: var(--surface) !important; border-color: transparent !important; }
+[data-theme="dark"] .invert-dark { filter: invert(.85); }
+[data-theme="dark"] .project .jumbotron,
+[data-theme="dark"] .banner-container { background-color: var(--surface); }
+
+/* thoughts + posts */
+[data-theme="dark"] .post-link,
+[data-theme="dark"] .post-link:hover { color: inherit; }
+[data-theme="dark"] :is(.sidebar h3, .table-of-contents h3, .tag-heading, .label) { color: var(--strong); border-color: var(--line); }
+[data-theme="dark"] :is(.post-date, .post-description, .post-read-time, .post-header p, .post-header time,
+  .post-content .footnotes, .toc-toggle, .tag-list a, #toc-list a) { color: var(--muted); }
+[data-theme="dark"] .post-content .poem hr::after { color: var(--muted); }
+[data-theme="dark"] .post-content .footnotes { border-color: var(--line); }
+[data-theme="dark"] :is(.tag, .tag:hover, .tag-link, .tag-link:visited) { background: var(--raised); color: var(--muted); }
+[data-theme="dark"] :is(.tag-link, .toc-toggle, .tag-list a, #toc-list a):hover,
+[data-theme="dark"] :is(.tag-list a, #toc-list a).active { background: var(--raised); color: var(--strong); }
+[data-theme="dark"] #toc-list::-webkit-scrollbar-track { background: var(--surface); }
+[data-theme="dark"] #toc-list::-webkit-scrollbar-thumb { background: #444; }
+[data-theme="dark"] pre { color: var(--fg); }
+[data-theme="dark"] :not(pre) > code { background: var(--raised); color: var(--fg); }
+[data-theme="dark"] pre code { color: inherit; background: none; }
+
+/* resume: dark paper, light ink, links keep their hue */
+[data-theme="dark"] .resume-page { filter: invert(.867) hue-rotate(180deg); box-shadow: none; }

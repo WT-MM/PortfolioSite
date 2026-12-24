@@ -353,7 +353,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function drawGrid() {
         if (!grid || grid.length === 0 || !ctx) return;
-        ctx.fillStyle = 'hsl(210, 15%, 97%)'; // Overall canvas background
+        const dark = document.documentElement.dataset.theme === 'dark';
+        ctx.fillStyle = dark ? 'hsl(230, 4%, 10%)' : 'hsl(210, 15%, 97%)'; // Overall canvas background
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         let currentEffectStrength = 0;
@@ -368,9 +369,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Base HSL for inactive text zone cells (the light gray Perlin noise background)
         const baseHueTextZone = 210;
-        const baseSaturationTextZone = 10;
-        const baseLightnessTextZone = 94;
-        const lightnessNoiseRange = 10; 
+        const baseSaturationTextZone = dark ? 3 : 10;
+        const baseLightnessTextZone = dark ? 10.5 : 94;
+        const lightnessNoiseRange = dark ? 2.5 : 10;
         const hueNoiseRange = 20; 
         // const baseHueTextZone = 210;
         // const baseSaturationTextZone = 93.70;
@@ -384,8 +385,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (value > 0.01) { // Active Lenia cell - draw on top
                     const hue = hueStart + (hueEnd - hueStart) * value;
-                    const saturation = 5 + Math.floor(value * 30);
-                    const lightness = 90 - Math.floor(value * 20);
+                    const saturation = dark ? 4 + value * 15 : 5 + Math.floor(value * 30);
+                    const lightness = dark ? 11 + value * 20 : 90 - Math.floor(value * 20);
                     ctx.fillStyle = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
                     ctx.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
                 } else { // Inactive cell - apply Perlin noise background everywhere

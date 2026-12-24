@@ -1,3 +1,10 @@
+- title: "Neural Cellular Automata"
+  description: "Fixing artifacting in neural cellular automata"
+  description2: ""
+  thumbnail: "/assets/images/project_thumb/nca.png"
+  url: "https://nca.wesleymaa.com/"
+  external_url: ""
+
 - title: "BYRDS Pong"
   description: "Class project to create a physical Pong game using a custom 2D positioning system and Arduino"
   description2: ""
@@ -36,7 +43,8 @@
 - title: "MIT BWSI PiPact"
   description: "Bluetooth-based contact tracing for COVID-19 using Raspberry Pis at the Beaver Works Summer Institute."
   description2: ""
-  thumbnail: "/assets/images/project_thumb/pipact.jpg"
+  thumbnail: "/assets/images/project_thumb/pipact.png"
+  invert_dark: true
   url: "/projects/bwsi"
   external_url: ""
 
